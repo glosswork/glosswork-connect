@@ -33,8 +33,8 @@ No em dashes. No personal names or addresses.
 
 ## Checklist
 
-- [ ] Rewrite the lanes, adversarial pass, verification and test-run rules in the three documents.
-- [ ] Run the Accept block.
+- [x] Rewrite the lanes, adversarial pass, verification and test-run rules in the three documents.
+- [x] Run the Accept block.
 
 ## Accept
 
@@ -52,3 +52,8 @@ None.
 ## Durable content moved out of this plan
 
 The three documents above.
+
+## Accept output
+
+- AC1: `grep -rn -i "no fast lane" AGENTS.md CONTRIBUTING.md docs/changes/README.md` exit 1.
+- AC2: `uv run pytest -q` exits 0 once the plan file is deleted (`tests/test_layout.py` requires `docs/changes/` to hold only its README); see the pull request for the count.

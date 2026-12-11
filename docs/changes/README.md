@@ -9,8 +9,21 @@ Changes 001 to 003 were numbered by the issues of the kit's private archive, fro
 moved to GitHub. GitHub's numbering starts again at 1, so a reference to one of those says
 "archive 001".
 
-The issue carries the *why*. The plan carries the *how*, and it is the thing that gets
-approved before any code is written.
+The issue carries the *why*. The plan carries the *how*. On the full lane it is the thing that
+gets approved before any code is written; on the light lane it is a short plan the same run
+builds from.
+
+## Two lanes
+
+A change takes the light lane by default, and `CONTRIBUTING.md` lists what takes the full
+lane. A light-lane run is one session: issue, short plan (the problem, what changes, the
+Accept block) committed alone, build, Accept block, closeout, push, pull request. It has no
+adversarial pass. A full-lane change is a plan, then one adversarial pass by a different
+session (a second only if folding in the findings changed the design itself), then one run
+that builds and closes out. There is no separate verifier run and no separate closeout run:
+CI on the pull request is the independent check. While building, run only the tests for what
+you touched; run the whole suite once at the end. The run that opens the pull request does
+not wait for CI.
 
 ## Why a file and not a pull request description
 

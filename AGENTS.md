@@ -142,7 +142,12 @@ Each of these cost this project real time at least once.
 ## How to work here
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short: one change at a
-time, tracked as an issue, executed on a branch, the plan written as a file and approved
-before any code, an adversarial pass by someone who did not write the plan, verification
-against the Accept block, then one push and one pull request. Do not claim completion from
-inspection. Run the commands.
+time, tracked as an issue, executed on a branch, then one push and one pull request that does
+not wait for CI. The light lane is the default: one session writes a short plan, builds, runs
+the Accept block itself and opens the pull request. A change that touches a security boundary,
+stored data, the plugin's token handling, legal text or a customer promise, CI or release
+workflows, or anything that cannot be undone by reverting the merge takes the full lane: a
+plan, one adversarial pass by someone who did not write it, approval, then one run that
+builds and closes out. There is no separate verifier run: CI is the independent check. While
+building, run only the tests for what you touched, and the whole suite once at the end. Do
+not claim completion from inspection. Run the commands.

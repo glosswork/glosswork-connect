@@ -4,6 +4,22 @@ This project is maintained through GitHub issues and pull requests. It uses the 
 process as the Glosswork product repository, for the same reasons: every step exists
 because skipping it cost real time at least once.
 
+A change takes the **light lane** by default (when unsure, light): one session files the
+issue, writes a short plan (the problem, what changes, the Accept block), builds, runs the
+Accept block itself, closes out, pushes and opens the pull request, with no adversarial pass.
+A change that touches any of these takes the **full lane**:
+
+- sign-in, tokens, scopes, permissions, or any other security boundary
+- stored data: a migration, the storage module, backup or restore
+- the areas that need judgment (the plugin's token handling and how a harness is connected)
+- legal text, pricing, or anything a customer reads as a promise
+- CI or release workflows
+- anything that bills, deploys to production, or cannot be undone by reverting the merge
+
+A one-line change (a version pin, a config value, a copy fix) is light even when it sits near
+that list. The full lane is a plan, then one adversarial pass by a different session, then one
+run that builds and closes out. Steps 4 and 5 below are full-lane steps.
+
 Read [AGENTS.md](AGENTS.md) first. It carries the commands, the non-negotiables and the
 traps. This file is only about process.
 
@@ -23,21 +39,24 @@ approves and merges the pull request afterward.
    thing that gets approved, so it must be concrete enough to argue with.
 
 3. **Everything from here to step 7 happens locally.** Do not open a pull request yet. A
-   branch is pushed once, when the change is finished and verified.
+   branch is pushed once, when the change is finished.
 
-4. **Run an adversarial pass over the plan before executing any of it.** Try to falsify your
+4. **Full lane: run one adversarial pass over the plan before executing any of it.** Try to falsify your
    own premises. Findings go into the plan's own "Adversarial pass" section as `F1..Fn`, each
    with a disposition, and the fixes are folded into the plan text in place.
 
-5. **Get the plan approved as written.** Amendments are folded into the plan by editing the
+5. **Full lane: get the plan approved as written.** Amendments are folded into the plan by editing the
    affected text in place, not appended as a log. The file should always read as the current
    plan, and git holds what changed.
 
 6. **Execute in checklist order.** A deviation is recorded in the plan's "Deviations" section
-   as it happens, not reconstructed afterward.
+   as it happens, not reconstructed afterward. While building, run only the tests for what
+   you touched.
 
-7. **Verify independently, locally.** Run the Accept block as written, not the checklist item
-   you remember executing. Keep the output. Do not assert completion from inspection.
+7. **Run the whole suite once, at the end, then run the Accept block as written**, not the
+   checklist item you remember executing. Keep the output. Do not assert completion from
+   inspection. There is no separate verifier run: CI on the pull request is the independent
+   check.
 
 8. **Close it out in the final commit.** Move what stays true into `README.md` or `AGENTS.md`,
    then delete the plan file, keeping a copy of its final text.
@@ -45,7 +64,8 @@ approves and merges the pull request afterward.
 9. **Push once, and open the pull request once**, not as a draft, using the pull request
    template in `.github/pull_request_template.md`. Its description carries the plan's final
    text, the Accept output, every deviation and the closeout. One push, one pull request,
-   one CI run. The maintainer merges.
+   one CI run. Do not wait for CI: report the link and the head commit, and stop. The
+   maintainer merges.
 
 ## Branches and commits
 
@@ -105,15 +125,17 @@ file in this repository rather than a running system.
 
 - **Name the exact document and section an agent must read.** Never ask an agent to figure
   out the design. If it needs a design decision, it stops and reports rather than choosing.
-- **The plan is written by one session and executed by another.** An adversarial pass is
-  worth most when it is read by something that did not write the premises.
+- **On the full lane, the plan is attacked by a different session than the one that wrote
+  it.** The one adversarial pass is worth most when it is read by something that did not write
+  the premises.
 - **Hand the implementing session one goal at a time**, naming the plan file, the sections to
   read, what must not change, and the command that proves it done.
-- **The verifying session runs the Accept block and reports `PASS`, `FAIL` or `NOT PROVEN`.**
-  `NOT PROVEN` means no test exists at all, and it is a distinct and important outcome.
+- **The build run runs the Accept block itself, once**, and reports `PASS`, `FAIL` or
+  `NOT PROVEN`. `NOT PROVEN` means no test exists at all, and it is a distinct and important
+  outcome. There is no separate verifier run.
 
-Agent-authored changes go through the same issue, plan, approval and pull request path as
-any other. There is no fast lane.
+Agent-authored changes go through the same issue, plan and pull request path as any other, in
+the lane the change falls into.
 
 ## Reporting a security issue
 
